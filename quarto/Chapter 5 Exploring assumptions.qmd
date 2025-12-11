@@ -1,0 +1,53 @@
+---
+title: "Untitled"
+format: html
+---
+
+
+```{r}
+# install.packages("pacman")
+pacman::p_load(
+  rio,        # importing data  
+  here,       # relative file pathways  
+  janitor,    # data cleaning and tables
+  lubridate,  # working with dates
+  matchmaker, # dictionary-based cleaning
+  epikit,     # age_categories() function
+  tidyverse,  # data management and visualization
+  skimr       # data review
+)
+```
+
+
+```{r}
+# Import data
+linelist_raw <- import(here("data", "linelist_raw.xlsx"))
+```
+
+# Review
+
+```{r}
+skimr::skim(linelist_raw)
+```
+
+
+```{r}
+# 8.4 Column names
+names(linelist_raw)
+```
+
+
+```{r}
+# pipe the raw dataset through the function clean_names(), assign result as "linelist"  
+linelist <- linelist_raw %>% 
+  janitor::clean_names()
+
+# see the new column names
+names(linelist)
+```
+
+
+```{r}
+linelist <- linelist %>% 
+  mutate(new_col = 10)
+```

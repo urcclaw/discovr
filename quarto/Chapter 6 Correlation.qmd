@@ -1,0 +1,41 @@
+---
+title: "Untitled"
+format: html
+---
+
+
+```{r}
+# install.packages("pacman")
+pacman::p_load(
+  rio,        # importing data  
+  here,       # relative file pathways  
+  janitor,    # data cleaning and tables
+  lubridate,  # working with dates
+  matchmaker, # dictionary-based cleaning
+  epikit,     # age_categories() function
+  tidyverse,  # data management and visualization
+  skimr,       # data review
+  Hmisc,       # correlation analysis
+  ggm,        # correlation visualization
+  ggcorrplot,    # correlation visualization
+  polycor      # polychoric correlation
+)
+```
+
+
+```{r}
+# Import data
+examData <- import(here("data", "Exam Anxiety.dat"))
+```
+
+# Review
+
+
+```{r}
+adverts<-c(5,4,4,6,8)
+packets<-c(8,9,10,13,15)
+advertData<-data.frame(adverts, packets)
+cor(examData, use = "complete.obs", method = "pearson")
+numeric_data <- examData[sapply(examData, is.numeric)]
+cor(numeric_data, use = "complete.obs", method = "pearson")
+```
